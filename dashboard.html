@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orangey — Mission Dashboard</title>
+  <style>
+    :root {
+      --bg: #090c12;
+      --panel: #111624;
+      --panel-soft: #171f33;
+      --text: #e9edf7;
+      --muted: #96a0b9;
+      --line: #26304a;
+      --orange: #ff8a00;
+      --orange-soft: #ff9e2f;
+      --green: #2fd28a;
+      --red: #ff5c77;
+      --shadow: 0 20px 45px rgba(0,0,0,.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 20% -10%, #182441 0%, var(--bg) 45%);
+      color: var(--text);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    aside {
+      background: rgba(10,14,23,.88);
+      border-right: 1px solid var(--line);
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      margin-bottom: 26px;
+      letter-spacing: .2px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, var(--orange), #ffb74a);
+      color: #281400;
+      box-shadow: var(--shadow);
+      font-size: 18px;
+    }
+
+    .menu h4 {
+      margin: 20px 10px 8px;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .menu button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .menu button:hover { background: #151c2f; }
+    .menu button.active {
+      background: linear-gradient(90deg, rgba(255,138,0,.22), rgba(255,138,0,.08));
+      border-color: rgba(255,138,0,.4);
+      color: #ffd8a6;
+    }
+
+    main { padding: 22px; }
+
+    .top {
+      background: linear-gradient(130deg, #131b2d, #0e1321);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .card .label { color: var(--muted); font-size: 12px; }
+    .card .value { font-size: 26px; font-weight: 700; margin-top: 8px; }
+
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    section h2 { margin: 0 0 10px; font-size: 20px; }
+    .muted { color: var(--muted); }
+
+    .list { display: grid; gap: 8px; padding-left: 16px; }
+    .pill {
+      display: inline-block;
+      border-radius: 100px;
+      font-size: 12px;
+      padding: 4px 10px;
+      border: 1px solid;
+    }
+
+    .pill.ok { color: #9ef5cc; border-color: #296a4f; background: #133126; }
+    .pill.warn { color: #ffd7a0; border-color: #725321; background: #32240d; }
+    .pill.bad { color: #ffc0cc; border-color: #6f2e39; background: #35131b; }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; }
+      .cards { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
+      .grid2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand"><div class="logo">🍊</div> Orangey Control</div>
+      <div class="menu">
+        <h4>Navigation</h4>
+        <button class="tab-btn active" data-tab="overview">Overview</button>
+        <button class="tab-btn" data-tab="mission">Mission</button>
+        <button class="tab-btn" data-tab="tasks">Tasks</button>
+        <button class="tab-btn" data-tab="projects">Projects</button>
+        <button class="tab-btn" data-tab="updates">Updates</button>
+        <button class="tab-btn" data-tab="team">Team</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="top">
+        <div>
+          <h1 style="margin:0">Orangey Dashboard</h1>
+          <div class="muted">AI Employee • Craftsman Auto Care</div>
+        </div>
+        <div class="status"><span class="dot"></span> Agent Online</div>
+      </div>
+
+      <div class="cards">
+        <div class="card"><div class="label">Installed Skills</div><div class="value">10</div></div>
+        <div class="card"><div class="label">Active Projects</div><div class="value">3</div></div>
+        <div class="card"><div class="label">Open Tasks</div><div class="value">7</div></div>
+        <div class="card"><div class="label">Weekly Output</div><div class="value">24</div></div>
+      </div>
+
+      <div id="overview" class="tab-content active">
+        <section>
+          <h2>🕶️ Identity</h2>
+          <p class="muted">Name: Orangey • Type: AI Employee mascot • Vibe: Weird funny + gets things done</p>
+          <p class="muted">Runtime: OpenClaw main agent • Channel: Discord • Host: NIK's MacBook Air</p>
+        </section>
+        <section>
+          <h2>📊 System Status</h2>
+          <div class="grid2">
+            <div>Memory Logs <span class="pill ok">Healthy</span></div>
+            <div>Automations <span class="pill warn">Needs review</span></div>
+            <div>Task Throughput <span class="pill ok">On track</span></div>
+            <div>Error Budget <span class="pill ok">Low</span></div>
+          </div>
+        </section>
+      </div>
+
+      <div id="mission" class="tab-content">
+        <section>
+          <h2>🎯 Mission</h2>
+          <p class="muted">Support Craftsman Auto Care with fast execution: dashboards, automations, reporting, and daily operations support.</p>
+          <ul class="list">
+            <li>Cut repetitive work through tooling + workflows</li>
+            <li>Improve decision speed with cleaner status reporting</li>
+            <li>Ship useful updates every week</li>
+          </ul>
+        </section>
+      </div>
+
+      <div id="tasks" class="tab-content">
+        <section>
+          <h2>✅ Active Tasks</h2>
+          <ul class="list">
+            <li>Dashboard UI parity with reference design <span class="pill ok">Done</span></li>
+            <li>Add live data binding hooks <span class="pill warn">In progress</span></li>
+            <li>Create quick filters for projects/tasks <span class="pill warn">Planned</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <div id="projects" class="tab-content">
+        <section>
+          <h2>🚀 Projects</h2>
+          <ul class="list">
+            <li>Internal Ops Dashboard</li>
+            <li>Service KPI Tracker</li>
+            <li>Automation Health Panel</li>
+          </ul>
+        </section>
+      </div>
+
+      <div id="updates" class="tab-content">
+        <section>
+          <h2>📰 Updates</h2>
+          <ul class="list">
+            <li>UI shell created to match requested reference style</li>
+            <li>Tabbed layout + status cards implemented</li>
+            <li>Ready to connect to real data sources</li>
+          </ul>
+        </section>
+      </div>
+
+      <div id="team" class="tab-content">
+        <section>
+          <h2>👥 Team</h2>
+          <ul class="list">
+            <li>Anup Kumar — IT Assistant</li>
+            <li>Nikhil — CTO</li>
+            <li>Orangey — AI Employee</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const tabs = document.querySelectorAll('.tab-content');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        tabs.forEach(t => t.classList.remove('active'));
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
